@@ -21,7 +21,11 @@ add_custom_command(TARGET SmartDig POST_BUILD
     $<TARGET_FILE_DIR:SmartDig>/Content
 )
 
-target_include_directories(SmartDig PRIVATE Include)
+target_include_directories(SmartDig PRIVATE 
+    Include
+    Include/Core
+    Include/Rendering
+)
 target_compile_features(SmartDig PRIVATE cxx_std_20)
 target_compile_options(SmartDig PRIVATE
     $<$<CXX_COMPILER_ID:MSVC>:/W4>

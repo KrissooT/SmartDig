@@ -31,13 +31,16 @@ class Excavator {
 		
 		explicit Excavator(const ExcavatorGeometry& geometry);
 
-		Point2D calculateBucketTip(const ExcavatorAngles& angle) const;
+		void setAngles(const ExcavatorAngles& angles);
+		const ExcavatorAngles& getAngles() const;
+
+		Point2D calculateBucketTip(const ExcavatorAngles& angles) const;
 
 		
 	private:
 
 		ExcavatorGeometry m_geometry;
-
+		ExcavatorAngles m_angles{};
 };
 
 #endif // !EXCAVATOR_H

@@ -7,11 +7,11 @@ Excavator::Excavator(const ExcavatorGeometry& geometry)
 
 }
 
-Point2D Excavator::calculateBucketTip(const ExcavatorAngles& angle) const {
+Point2D Excavator::calculateBucketTip(const ExcavatorAngles& angles) const {
 
-	const float boomAngle = angle.boomAngle;
-	const float armAngle = angle.boomAngle + angle.armAngle;
-	const float bucketAngle = angle.boomAngle + angle.armAngle + angle.bucketAngle;
+	const float boomAngle = angles.boomAngle;
+	const float armAngle = angles.boomAngle + angles.armAngle;
+	const float bucketAngle = angles.boomAngle + angles.armAngle + angles.bucketAngle;
 
 	Point2D tip;
 
@@ -26,4 +26,13 @@ Point2D Excavator::calculateBucketTip(const ExcavatorAngles& angle) const {
 
 	return tip;
 
+}
+
+void Excavator::setAngles(const ExcavatorAngles& angles) {
+	m_angles = angles;
+}
+
+const ExcavatorAngles& Excavator::getAngles() const
+{
+	return m_angles;
 }

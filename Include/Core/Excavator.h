@@ -10,6 +10,20 @@ struct ExcavatorGeometry {
 
 };
 
+struct Point2D {
+
+	float x;
+	float y;
+
+};
+
+struct ExcavatorPoints {
+	Point2D boomPivot;
+	Point2D armJoint;
+	Point2D bucketPivot;
+	Point2D bucketTip;
+};
+
 struct ExcavatorAngles {
 
 	float boomAngle;
@@ -18,12 +32,6 @@ struct ExcavatorAngles {
 
 };
 
-struct Point2D {
-
-	float x;
-	float y;
-
-};
 
 class Excavator {
 
@@ -34,7 +42,7 @@ class Excavator {
 		void setAngles(const ExcavatorAngles& angles);
 		const ExcavatorAngles& getAngles() const;
 
-		Point2D calculateBucketTip(const ExcavatorAngles& angles) const;
+		ExcavatorPoints calculatePoints(const ExcavatorAngles& angles) const;
 
 		
 	private:

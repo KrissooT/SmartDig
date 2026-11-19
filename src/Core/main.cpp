@@ -36,10 +36,12 @@ int main()
     -0.174533f
     };
 
-    const Point2D bucketTip = excavator.calculateBucketTip(angles);
+    excavator.setAngles(angles);
 
-    std::cout << "Bucket tip X: " << bucketTip.x << " mm\n";
-    std::cout << "Bucket tip Y: " << bucketTip.y << " mm\n";
+    const ExcavatorPoints points = excavator.calculatePoints(excavator.getAngles());
+
+    std::cout << "Bucket tip X: " << points.bucketTip.x << " mm\n";
+    std::cout << "Bucket tip Y: " << points.bucketTip.y << " mm\n";
 
     return 0;
 

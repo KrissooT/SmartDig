@@ -4,10 +4,10 @@
 #include <SFML/Graphics.hpp>
 #include "Excavator.h"
 
-class ExcavatorRendered {
+class ExcavatorRenderer {
 
 	public:
-		explicit ExcavatorRendered(const Excavator& excavator);
+		explicit ExcavatorRenderer(const Excavator& excavator);
 
 		void Draw(sf::RenderWindow& window);
 

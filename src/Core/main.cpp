@@ -1,4 +1,5 @@
 #include "Excavator.h"
+#include "ExcavatorRenderer.h"
 #include <iostream>
 #include <SFML/Graphics.hpp>
 
@@ -40,9 +41,28 @@ int main()
 
     const ExcavatorPoints points = excavator.calculatePoints(excavator.getAngles());
 
+    ExcavatorRenderer renderer(excavator);
+
+    sf::RenderWindow window(sf::VideoMode({ 1280, 720 }), "SmartDig");
+
+    while (window.isOpen())
+    {
+        while (const std::optional event = window.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+                window.close();
+        }
+
+        window.clear();
+        renderer.draw(window);
+        window.display();
+    }
+
     std::cout << "Bucket tip X: " << points.bucketTip.x << " mm\n";
     std::cout << "Bucket tip Y: " << points.bucketTip.y << " mm\n";
 
     return 0;
+
+
 
 }

@@ -49,10 +49,6 @@ void ExcavatorRenderer::draw(sf::RenderWindow& window) {
 	lines[4].position = toScreenPosition(points.bucketPivot);
 	lines[5].position = toScreenPosition(points.bucketTip);
 
-	//for (sf::Vertex& vertex : lines) {
-	//	vertex.color = sf::Color::Blue;
-	//}
-
 	for (std::size_t i = 0; i < lines.getVertexCount(); i += 2) {
 
 		sf::Color color;

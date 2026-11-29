@@ -28,6 +28,9 @@ target_include_directories(SmartDig PRIVATE
     Include/Rendering
     Include/Config
 )
+target_compile_definitions(SmartDig PRIVATE
+    SMARTDIG_CONFIG_PATH="${CMAKE_SOURCE_DIR}/Content/Config/ApplicationConfig.json"
+)
 target_compile_features(SmartDig PRIVATE cxx_std_20)
 target_compile_options(SmartDig PRIVATE
     $<$<CXX_COMPILER_ID:MSVC>:/W4>

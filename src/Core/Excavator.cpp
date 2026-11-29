@@ -13,17 +13,6 @@ ExcavatorPoints Excavator::calculatePoints(const ExcavatorAngles& angles) const 
 	const float armAngle = angles.boomAngle + angles.armAngle;
 	const float bucketAngle = angles.boomAngle + angles.armAngle + angles.bucketAngle;
 
-	//Point2D tip;
-
-	//tip.x = m_geometry.boomLength * std::cos(boomAngle)
-	//	+ m_geometry.armLength * std::cos(armAngle)
-	//	+ m_geometry.bucketLength * std::cos(bucketAngle);
-
-	//tip.y = m_geometry.pivotHeight
-	//	+ m_geometry.boomLength * std::sin(boomAngle)
-	//	+ m_geometry.armLength * std::sin(armAngle)
-	//	+ m_geometry.bucketLength * std::sin(bucketAngle);
-
 	ExcavatorPoints points;
 
 	points.boomPivot = { 0.0f, m_geometry.pivotHeight };

@@ -1,7 +1,7 @@
 
 #include <SFML/GpuPreference.hpp>
 SFML_DEFINE_DISCRETE_GPU_PREFERENCE
-
+#include <iostream>
 #include "Application.h"
 #include "ApplicationConfig.h"
 
@@ -61,6 +61,9 @@ void Application::Update(float dt) {
         angles_.boomAngle += rotationSpeed * dt;
         excavator_.setAngles(angles_);
     }
+
+    std::cout << window_.getSize().x << "    " << window_.getSize().y << std::endl;
+
 }
 
 void Application::Render() {

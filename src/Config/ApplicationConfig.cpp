@@ -5,7 +5,7 @@
 #include <cassert>
 
 ApplicationConfig::ApplicationConfig() {
-	std::ifstream file("Content/Config/ApplicationConfig.json");
+	std::ifstream file(SMARTDIG_CONFIG_PATH);
 	assert(file);
 
 	nlohmann::json json = nlohmann::json::parse(file);

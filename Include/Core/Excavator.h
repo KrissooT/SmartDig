@@ -44,6 +44,7 @@ class Excavator {
 
 		ExcavatorPoints calculatePoints(const ExcavatorAngles& angles) const;
 
+		float calculateDepth()const;
 		
 	private:
 

@@ -2,7 +2,7 @@
 #include <cmath>
 
 Excavator::Excavator(const ExcavatorGeometry& geometry)
-	:m_geometry(geometry)
+	:m_geometry(geometry) 
 {
 
 }
@@ -28,6 +28,12 @@ ExcavatorPoints Excavator::calculatePoints(const ExcavatorAngles& angles) const 
 
 	return points;
 
+}
+
+float Excavator::calculateDepth()const {
+	ExcavatorPoints points = calculatePoints(m_angles);
+
+	return -points.bucketTip.y;
 }
 
 void Excavator::setAngles(const ExcavatorAngles& angles) {

@@ -45,6 +45,41 @@ void Application::ProcessEvents() {
         if (const auto* resized = event->getIf<sf::Event::Resized>()) {
             renderer_.updateGroundLine(resized->size);
         }
+
+        if (const auto* mousePressed =
+            event->getIf<sf::Event::MouseButtonPressed>()) {
+
+            if (mousePressed->button == sf::Mouse::Button::Left) {
+                isDraggingBoom_ = true;
+                lastMousePosition_ = mousePressed->position;
+            }
+        }
+
+        if (const auto* mouseReleased =
+            event->getIf<sf::Event::MouseButtonReleased>()) {
+
+            if (mouseReleased->button == sf::Mouse::Button::Left) {
+                isDraggingBoom_ = false;
+            }
+        }
+
+        if (const auto* mouseMoved =
+            event->getIf<sf::Event::MouseMoved>()) {
+
+            if (isDraggingBoom_) {
+
+                const int deltaY =
+                    mouseMoved->position.y - lastMousePosition_.y;
+
+                constexpr float sensitivity = 0.005f;
+
+                angles_.boomAngle -= deltaY * sensitivity;
+
+                excavator_.setAngles(angles_);
+
+                lastMousePosition_ = mouseMoved->position;
+            }
+        }
     }
 }
 
@@ -52,18 +87,22 @@ void Application::Update(float dt) {
 
     constexpr float rotationSpeed = 1.0f;
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)) {
-        angles_.boomAngle -= rotationSpeed * dt;
-        excavator_.setAngles(angles_);
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
+        angles_.armAngle -= rotationSpeed * dt;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
-        angles_.boomAngle += rotationSpeed * dt;
-        excavator_.setAngles(angles_);
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
+        angles_.armAngle += rotationSpeed * dt;
     }
 
-    std::cout << window_.getSize().x << "    " << window_.getSize().y << std::endl;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
+        angles_.bucketAngle -= rotationSpeed * dt;
+    }
 
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
+        angles_.bucketAngle += rotationSpeed * dt;
+    }
+    excavator_.setAngles(angles_);
 }
 
 void Application::Render() {

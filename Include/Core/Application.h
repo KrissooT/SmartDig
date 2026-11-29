@@ -1,0 +1,32 @@
+#ifndef APPLICATION_H
+#define APPLICATION_H
+
+#include <SFML/Graphics.hpp>
+
+#include "Excavator.h"
+#include "ExcavatorRenderer.h"
+
+class Application {
+
+	private:
+
+		sf::RenderWindow window_;
+
+		ExcavatorGeometry geometry_;
+		Excavator excavator_;
+		ExcavatorAngles angles_;
+		ExcavatorRenderer renderer_;
+
+	public:
+
+		Application();
+
+		bool IsRunning()const;
+
+		void ProcessEvents();
+		void Update(float dt);
+		void Render();
+
+};
+
+#endif // !APPLICATION_H

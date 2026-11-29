@@ -10,7 +10,8 @@ set(SPDLOG_USE_STD_FORMAT ON)
 
 include(FetchContent)
 FetchContent_Declare(SFML URL https://github.com/SFML/SFML/archive/refs/tags/3.1.0.tar.gz)
-FetchContent_MakeAvailable(SFML)
+FetchContent_Declare(JSON URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz)
+FetchContent_MakeAvailable(SFML JSON)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 add_executable(SmartDig ${SOURCES})
@@ -25,6 +26,7 @@ target_include_directories(SmartDig PRIVATE
     Include
     Include/Core
     Include/Rendering
+    Include/Config
 )
 target_compile_features(SmartDig PRIVATE cxx_std_20)
 target_compile_options(SmartDig PRIVATE
@@ -35,7 +37,8 @@ target_link_libraries(SmartDig PRIVATE
 	SFML::Graphics 
 	SFML::Audio
     SFML::Window
-    SFML::System)
+    SFML::System
+    nlohmann_json::nlohmann_json )
 
 set_target_properties(SmartDig PROPERTIES
     VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")

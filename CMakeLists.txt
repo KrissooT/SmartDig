@@ -27,6 +27,7 @@ target_include_directories(SmartDig PRIVATE
     Include/Core
     Include/Rendering
     Include/Config
+    Include/UI
 )
 target_compile_definitions(SmartDig PRIVATE
     SMARTDIG_CONFIG_PATH="${CMAKE_SOURCE_DIR}/Content/Config/ApplicationConfig.json"

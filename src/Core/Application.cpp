@@ -27,10 +27,6 @@ Application::Application()
 
     excavator_.setAngles(angles_);
 
-    std::cout << "Bucket depth: "
-        << excavator_.calculateDepth()
-        << " mm\n";
-
     renderer_.updateGroundLine(window_.getSize());
 }
 
@@ -107,11 +103,7 @@ void Application::Update(float dt) {
         angles_.bucketAngle += rotationSpeed * dt;
     }
     excavator_.setAngles(angles_);
-
-    std::cout << "\rBucket depth: "
-        << excavator_.calculateDepth()
-        << " mm     " << std::flush;
-
+    ui_.updateDepth(excavator_.calculateDepth());
 }
 
 void Application::Render() {
@@ -119,6 +111,8 @@ void Application::Render() {
     window_.clear();
 
     renderer_.draw(window_);
+
+    ui_.draw(window_);
 
     window_.display();
 }

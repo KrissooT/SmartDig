@@ -5,6 +5,7 @@
 
 #include "Excavator.h"
 #include "ExcavatorRenderer.h"
+#include "SmartDigUI.h"
 
 class Application {
 
@@ -21,6 +22,8 @@ class Application {
 		Excavator excavator_;
 		ExcavatorAngles angles_;
 		ExcavatorRenderer renderer_;
+		SmartDigUI ui_;
+
 
 	public:
 

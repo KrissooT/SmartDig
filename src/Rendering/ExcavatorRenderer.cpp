@@ -1,9 +1,18 @@
 #include "ExcavatorRenderer.h"
 
 ExcavatorRenderer::ExcavatorRenderer(const Excavator& excavator) 
-	:m_excavator(excavator)
+	:m_excavator(excavator),
+	 m_groundLine(sf::PrimitiveType::Lines, 2)
 {
-	 //m_excavator.calculatePoints(excavator.getAngles());
+	for (sf::CircleShape& shape : m_joints) {
+		shape.setRadius(5.f);
+		shape.setFillColor(sf::Color::Red);
+		shape.setOrigin(shape.getGlobalBounds().getCenter());
+	}
+
+	m_groundLine[0].color = sf::Color::Green;
+	m_groundLine[1].color = sf::Color::Green;
+
 }
 
 sf::Vector2f ExcavatorRenderer::toScreenPosition(const Point2D& point)const {
@@ -18,17 +27,63 @@ sf::Vector2f ExcavatorRenderer::toScreenPosition(const Point2D& point)const {
 
 }
 
+void ExcavatorRenderer::updateGroundLine(sf::Vector2u windowSize) {
+
+	m_groundLine[0].position = { 0.0f, m_origin.y };
+	m_groundLine[1].position = {
+		static_cast<float>(windowSize.x),
+		m_origin.y
+	};
+}
+
 void ExcavatorRenderer::draw(sf::RenderWindow& window) {
 
-	ExcavatorPoints points = m_excavator.calculatePoints(m_excavator.getAngles());
+	const ExcavatorPoints points = m_excavator.calculatePoints(m_excavator.getAngles());
 
-	sf::VertexArray Lines(sf::PrimitiveType::Lines, 2);
+	sf::VertexArray lines(sf::PrimitiveType::Lines, 6);
 
-	Lines[0].position = toScreenPosition(points.boomPivot);
-	Lines[1].position = toScreenPosition(points.armJoint);
+	lines[0].position = toScreenPosition(points.boomPivot);
+	lines[1].position = toScreenPosition(points.armJoint);
+	lines[2].position = toScreenPosition(points.armJoint);
+	lines[3].position = toScreenPosition(points.bucketPivot);
+	lines[4].position = toScreenPosition(points.bucketPivot);
+	lines[5].position = toScreenPosition(points.bucketTip);
 
-	Lines[0].color = sf::Color::Blue;
-	Lines[1].color = sf::Color::Blue;
+	//for (sf::Vertex& vertex : lines) {
+	//	vertex.color = sf::Color::Blue;
+	//}
 
-	window.draw(Lines);
+	for (std::size_t i = 0; i < lines.getVertexCount(); i += 2) {
+
+		sf::Color color;
+
+		switch (i) {
+		case 0:
+			color = sf::Color::Blue;
+			break;
+
+		case 2:
+			color = sf::Color::Yellow;
+			break;
+
+		case 4:
+			color = sf::Color::Red;
+			break;
+		}
+
+		lines[i].color = color;
+		lines[i + 1].color = color;
+	}
+
+	m_joints[0].setPosition(toScreenPosition(points.boomPivot));
+	m_joints[1].setPosition(toScreenPosition(points.armJoint));
+	m_joints[2].setPosition(toScreenPosition(points.bucketPivot));
+	m_joints[3].setPosition(toScreenPosition(points.bucketTip));
+
+	window.draw(m_groundLine);
+	window.draw(lines);
+
+	for (const sf::CircleShape& joint : m_joints) {
+		window.draw(joint);
+	}
 }

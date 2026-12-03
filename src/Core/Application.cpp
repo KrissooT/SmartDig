@@ -28,6 +28,8 @@ Application::Application()
     excavator_.setAngles(angles_);
 
     renderer_.updateGroundLine(window_.getSize());
+
+    ui_.setTargetDepth(targetDepth_);
 }
 
 bool Application::IsRunning() const {
@@ -103,7 +105,13 @@ void Application::Update(float dt) {
         angles_.bucketAngle += rotationSpeed * dt;
     }
     excavator_.setAngles(angles_);
-    ui_.updateDepth(excavator_.calculateDepth());
+
+    const float currentDepth = excavator_.calculateDepth();
+
+    const float deviation = currentDepth - targetDepth_;
+
+    ui_.updateDepth(currentDepth);
+    ui_.updateDeviation(deviation);
 }
 
 void Application::Render() {

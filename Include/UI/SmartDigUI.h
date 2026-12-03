@@ -1,8 +1,6 @@
 #ifndef SMARTDIG_UI_H
 #define SMARTDIG_UI_H
 
-#include <string>
-
 #include <SFML/Graphics.hpp>
 
 class SmartDigUI {
@@ -10,13 +8,26 @@ class SmartDigUI {
 	private:
 		
 		sf::Font font_;
-		sf::Text text_;
+
+		//Current Depth
+		sf::Text currentDepthTitle_;
+		sf::Text currentDepth_;
+
+		//Target Depth
+		sf::Text targetDepthTitle_;
+		sf::Text targetDepth_;
+
+		//Deviation
+		sf::Text deviationTitle_;
+		sf::Text deviation_;
 
 	public:
 
 		SmartDigUI();
 
 		void updateDepth(float depth);
+		void setTargetDepth(float targetDepth);
+		void updateDeviation(float deviation);
 		void draw(sf::RenderWindow& window);
 
 };

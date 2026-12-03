@@ -24,6 +24,7 @@ class Application {
 		ExcavatorRenderer renderer_;
 		SmartDigUI ui_;
 
+		float targetDepth_ = 800.0f; //testing
 
 	public:
 

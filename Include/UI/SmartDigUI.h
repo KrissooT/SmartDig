@@ -21,6 +21,8 @@ class SmartDigUI {
 		sf::Text deviationTitle_;
 		sf::Text deviation_;
 
+		void updateMeasurement(sf::Text& textObject, float value);
+
 	public:
 
 		SmartDigUI();

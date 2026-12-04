@@ -40,70 +40,36 @@ SmartDigUI::SmartDigUI()
 
 }
 
-void SmartDigUI::updateDepth(float depth) {
-
+void SmartDigUI::updateMeasurement(sf::Text& textObject, float value) {
 	std::ostringstream ostr;
 
 	ostr << std::fixed << std::setprecision(2);
 
 
-	if (std::abs(depth) < 1000) {
-		depth /= 10;
-		ostr << depth << " cm";
+	if (std::abs(value) < 1000) {
+		value /= 10;
+		ostr << value << " cm";
 	}
 	else {
-		depth /= 1000;
-		ostr << depth << " m";
+		value /= 1000;
+		ostr << value << " m";
 	}
 
 	std::string text = ostr.str();
 
-	currentDepth_.setString(text);
+	textObject.setString(text);
+}
+
+void SmartDigUI::updateDepth(float depth) {
+	updateMeasurement(currentDepth_, depth);
 }
 
 void SmartDigUI::setTargetDepth(float targetDepth) {
-
-	//Same function, for easier debugging. Just for now.
-
-	std::ostringstream ostr;
-
-	ostr << std::fixed << std::setprecision(2);
-
-
-	if (std::abs(targetDepth) < 1000) {
-		targetDepth /= 10;
-		ostr << targetDepth << " cm";
-	}
-	else {
-		targetDepth /= 1000;
-		ostr << targetDepth << " m";
-	}
-
-	std::string text = ostr.str();
-
-	targetDepth_.setString(text);
+	updateMeasurement(targetDepth_, targetDepth);
 }
 
 void SmartDigUI::updateDeviation(float deviation) {
-	//Same function, for easier debugging. Just for now.
-
-	std::ostringstream ostr;
-
-	ostr << std::fixed << std::setprecision(2);
-
-
-	if (std::abs(deviation) < 1000) {
-		deviation /= 10;
-		ostr << deviation << " cm";
-	}
-	else {
-		deviation /= 1000;
-		ostr << deviation << " m";
-	}
-
-	std::string text = ostr.str();
-
-	deviation_.setString(text);
+	updateMeasurement(deviation_, deviation);
 }
 
 void SmartDigUI::draw(sf::RenderWindow& window) {

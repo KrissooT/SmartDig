@@ -101,7 +101,7 @@ void Application::ProcessEvents() {
                 decreaseDepthInput_.isPressed = true;
                 decreaseDepthInput_.repeatTimer = 0.0f;
 
-                targetDepth_ -= 10.0f;
+                targetDepth_ = std::max(0.0f, targetDepth_ - 10.0f);
             }
         }
 
@@ -178,7 +178,9 @@ void Application::Update(float dt) {
         constexpr float repeatInterval = 0.2f;
 
         if (decreaseDepthInput_.repeatTimer >= repeatInterval) {
-            targetDepth_ -= decreaseDepthInput_.currentStep * 10.0f;
+            targetDepth_ = std::max(
+                0.0f,
+                targetDepth_ - decreaseDepthInput_.currentStep * 10.0f);
             decreaseDepthInput_.repeatTimer -= repeatInterval;
         }
 

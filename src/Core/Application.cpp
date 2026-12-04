@@ -2,6 +2,7 @@
 #include <SFML/GpuPreference.hpp>
 SFML_DEFINE_DISCRETE_GPU_PREFERENCE
 #include <iostream>
+#include <algorithm>
 #include "Application.h"
 #include "ApplicationConfig.h"
 
@@ -82,6 +83,38 @@ void Application::ProcessEvents() {
                 lastMousePosition_ = mouseMoved->position;
             }
         }
+
+        if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+
+            if (key->code == sf::Keyboard::Key::Up &&
+                !increaseDepthInput_.isPressed) {
+
+                increaseDepthInput_.isPressed = true;
+                increaseDepthInput_.repeatTimer = 0.0f;
+
+                targetDepth_ += 10.0f;
+            }
+
+            if (key->code == sf::Keyboard::Key::Down &&
+                !decreaseDepthInput_.isPressed) {
+
+                decreaseDepthInput_.isPressed = true;
+                decreaseDepthInput_.repeatTimer = 0.0f;
+
+                targetDepth_ -= 10.0f;
+            }
+        }
+
+        if (const auto* keyRelease = event->getIf<sf::Event::KeyReleased>()) {
+
+            if (keyRelease->code == sf::Keyboard::Key::Up) {
+                increaseDepthInput_ = {};
+            }
+
+            if (keyRelease->code == sf::Keyboard::Key::Down) {
+                decreaseDepthInput_ = {};
+            }
+        }
     }
 }
 
@@ -112,6 +145,47 @@ void Application::Update(float dt) {
 
     ui_.updateDepth(currentDepth);
     ui_.updateDeviation(deviation);
+
+    if (increaseDepthInput_.isPressed) {
+        increaseDepthInput_.holdDuration += dt;
+
+        increaseDepthInput_.currentStep = std::min(
+            1 + static_cast<int>(increaseDepthInput_.holdDuration / 3.0f),
+            10
+        );
+
+        increaseDepthInput_.repeatTimer += dt;
+
+        constexpr float repeatInterval = 0.2f;
+
+        if (increaseDepthInput_.repeatTimer >= repeatInterval) {
+            targetDepth_ += increaseDepthInput_.currentStep * 10.0f;
+            increaseDepthInput_.repeatTimer -= repeatInterval;
+        }
+
+    }
+
+    if (decreaseDepthInput_.isPressed) {
+        decreaseDepthInput_.holdDuration += dt;
+
+        decreaseDepthInput_.currentStep = std::min(
+            1 + static_cast<int>(decreaseDepthInput_.holdDuration / 3.0f),
+            10
+        );
+
+        decreaseDepthInput_.repeatTimer += dt;
+
+        constexpr float repeatInterval = 0.2f;
+
+        if (decreaseDepthInput_.repeatTimer >= repeatInterval) {
+            targetDepth_ -= decreaseDepthInput_.currentStep * 10.0f;
+            decreaseDepthInput_.repeatTimer -= repeatInterval;
+        }
+
+    }
+
+    ui_.setTargetDepth(targetDepth_);
+
 }
 
 void Application::Render() {

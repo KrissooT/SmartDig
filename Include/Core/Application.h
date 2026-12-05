@@ -6,7 +6,7 @@
 #include "Excavator.h"
 #include "ExcavatorRenderer.h"
 #include "SmartDigUI.h"
-#include "DepthInputState.h"
+#include "TargetDepthController.h"
 
 class Application {
 
@@ -24,10 +24,7 @@ class Application {
 		ExcavatorAngles angles_;
 		ExcavatorRenderer renderer_;
 		SmartDigUI ui_;
-		DepthInputState increaseDepthInput_;
-		DepthInputState decreaseDepthInput_;
-
-		float targetDepth_ = 800.0f; //testing
+		TargetDepthController depthController_{ 800.0f };
 
 	public:
 

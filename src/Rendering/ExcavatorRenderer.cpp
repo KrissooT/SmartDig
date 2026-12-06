@@ -55,6 +55,10 @@ void ExcavatorRenderer::updateTargetLine(sf::Vector2u windowSize, float depth) {
 	};
 }
 
+float ExcavatorRenderer::getTargetLineY()const {
+	return m_targetLine[0].position.y;
+}
+
 void ExcavatorRenderer::draw(sf::RenderWindow& window) {
 
 	const ExcavatorPoints points = m_excavator.calculatePoints(m_excavator.getAngles());

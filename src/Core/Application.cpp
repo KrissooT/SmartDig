@@ -20,7 +20,10 @@ Application::Application()
         -0.349066f,
         -0.174533f
     },
-    renderer_(excavator_)
+    renderer_(excavator_),
+
+    camera_(window_.getSize())
+
 {
     window_.setFramerateLimit(60);
 
@@ -140,14 +143,17 @@ void Application::Update(float dt) {
 
     renderer_.updateTargetLine(window_.getSize(), targetDepth);
 
+    camera_.update(renderer_.getTargetLineY(), dt);
 }
 
 void Application::Render() {
 
     window_.clear();
 
+    window_.setView(camera_.getView());
     renderer_.draw(window_);
 
+    window_.setView(window_.getDefaultView());
     ui_.draw(window_);
 
     window_.display();

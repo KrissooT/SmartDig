@@ -14,8 +14,9 @@ class ExcavatorRenderer {
 
 		void updateTargetLine(sf::Vector2u windowSize, float depth);
 		
+		float getTargetLineY() const;
+		
 		void draw(sf::RenderWindow& window);
-
 
 	private:
 		const Excavator& m_excavator;

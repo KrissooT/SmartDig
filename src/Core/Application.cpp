@@ -28,6 +28,8 @@ Application::Application()
 
     renderer_.updateGroundLine(window_.getSize());
 
+    renderer_.updateTargetLine(window_.getSize(), depthController_.getTargetDepth());
+
     ui_.setTargetDepth(depthController_.getTargetDepth());
 }
 
@@ -45,6 +47,7 @@ void Application::ProcessEvents() {
 
         if (const auto* resized = event->getIf<sf::Event::Resized>()) {
             renderer_.updateGroundLine(resized->size);
+            renderer_.updateTargetLine(resized->size, depthController_.getTargetDepth());
         }
 
         if (const auto* mousePressed =
@@ -134,6 +137,8 @@ void Application::Update(float dt) {
     ui_.updateDepth(currentDepth);
     ui_.updateDeviation(deviation);
     ui_.setTargetDepth(targetDepth);
+
+    renderer_.updateTargetLine(window_.getSize(), targetDepth);
 
 }
 

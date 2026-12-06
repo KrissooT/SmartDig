@@ -11,6 +11,8 @@ class ExcavatorRenderer {
 		explicit ExcavatorRenderer(const Excavator& excavator);
 
 		void updateGroundLine(sf::Vector2u windowSize);
+
+		void updateTargetLine(sf::Vector2u windowSize, float depth);
 		
 		void draw(sf::RenderWindow& window);
 
@@ -19,9 +21,10 @@ class ExcavatorRenderer {
 		const Excavator& m_excavator;
 
 		float m_scale = 0.15f;
-		sf::Vector2f m_origin = { 250.0f, 550.0f };
+		sf::Vector2f m_origin = { 250.0f, 350.0f };
 
 		sf::VertexArray m_groundLine;
+		sf::VertexArray m_targetLine;
 
 		std::array<sf::CircleShape, 4> m_joints;
 

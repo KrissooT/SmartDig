@@ -2,7 +2,8 @@
 
 ExcavatorRenderer::ExcavatorRenderer(const Excavator& excavator) 
 	:m_excavator(excavator),
-	 m_groundLine(sf::PrimitiveType::Lines, 2)
+	 m_groundLine(sf::PrimitiveType::Lines, 2),
+	 m_targetLine(sf::PrimitiveType::Lines, 2)
 {
 	for (sf::CircleShape& shape : m_joints) {
 		shape.setRadius(5.f);
@@ -10,9 +11,13 @@ ExcavatorRenderer::ExcavatorRenderer(const Excavator& excavator)
 		shape.setOrigin(shape.getGlobalBounds().getCenter());
 	}
 
-	m_groundLine[0].color = sf::Color::Green;
-	m_groundLine[1].color = sf::Color::Green;
+	//Ground Line
+	m_groundLine[0].color = sf::Color(255, 103, 0);
+	m_groundLine[1].color = sf::Color(255, 103, 0);
 
+	//Target Line
+	m_targetLine[0].color = sf::Color::Green;
+	m_targetLine[1].color = sf::Color::Green;
 }
 
 sf::Vector2f ExcavatorRenderer::toScreenPosition(const Point2D& point)const {
@@ -33,6 +38,20 @@ void ExcavatorRenderer::updateGroundLine(sf::Vector2u windowSize) {
 	m_groundLine[1].position = {
 		static_cast<float>(windowSize.x),
 		m_origin.y
+	};
+}
+
+void ExcavatorRenderer::updateTargetLine(sf::Vector2u windowSize, float depth) {
+
+	Point2D targetPoint{ 0.0f, -depth };
+
+	sf::Vector2f screenPosition = toScreenPosition(targetPoint);
+
+	m_targetLine[0].position = { 0.0f, screenPosition.y };
+
+	m_targetLine[1].position = {
+		static_cast<float>(windowSize.x),
+		screenPosition.y
 	};
 }
 
@@ -77,6 +96,7 @@ void ExcavatorRenderer::draw(sf::RenderWindow& window) {
 	m_joints[3].setPosition(toScreenPosition(points.bucketTip));
 
 	window.draw(m_groundLine);
+	window.draw(m_targetLine);
 	window.draw(lines);
 
 	for (const sf::CircleShape& joint : m_joints) {

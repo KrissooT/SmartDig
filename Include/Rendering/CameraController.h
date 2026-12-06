@@ -17,6 +17,8 @@ class CameraController {
 
 		void update(float targetWorldY, float dt);
 
+		void onResize(sf::Vector2u newSize);
+
 		const sf::View& getView() const;
 };
 

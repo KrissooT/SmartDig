@@ -51,6 +51,7 @@ void Application::ProcessEvents() {
         if (const auto* resized = event->getIf<sf::Event::Resized>()) {
             renderer_.updateGroundLine(resized->size);
             renderer_.updateTargetLine(resized->size, depthController_.getTargetDepth());
+            camera_.onResize(resized->size);
         }
 
         if (const auto* mousePressed =

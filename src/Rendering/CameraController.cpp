@@ -45,6 +45,23 @@ void CameraController::update(float targetWorldY, float dt) {
     m_view.setCenter(center);
 }
 
+void CameraController::onResize(sf::Vector2u newSize) {
+
+    m_windowSize = newSize;
+
+    m_view.setSize({
+        static_cast<float>(newSize.x),
+        static_cast<float>(newSize.y)
+        });
+    
+    m_view.setCenter({
+        static_cast<float>(newSize.x) / 2.0f,
+        static_cast<float>(newSize.y) / 2.0f
+        });
+
+    m_initialCenter = m_view.getCenter();
+}
+
 const sf::View& CameraController::getView() const {
 	return m_view;
 }

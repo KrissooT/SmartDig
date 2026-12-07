@@ -7,6 +7,7 @@
 #include "ExcavatorRenderer.h"
 #include "SmartDigUI.h"
 #include "TargetDepthController.h"
+#include "InputController.h"
 #include "CameraController.h"
 
 class Application {
@@ -26,6 +27,7 @@ class Application {
 		ExcavatorRenderer renderer_;
 		SmartDigUI ui_;
 		TargetDepthController depthController_{ 800.0f };
+		InputController inputController_;
 		CameraController camera_;
 
 	public:

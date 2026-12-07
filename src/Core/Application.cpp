@@ -6,23 +6,25 @@ SFML_DEFINE_DISCRETE_GPU_PREFERENCE
 
 Application::Application()
     : window_(sf::VideoMode(gConfig.windowSize), gConfig.windowTitle),
-    geometry_{
-        2085.0f,
-        1100.0f,
-        885.0f,
-        875.0f
-    },
+      geometry_{
+          2085.0f,
+          1100.0f,
+          885.0f,
+          875.0f
+      },
+      
+      excavator_(geometry_),
+      
+      angles_{
+          0.523599f,
+          -0.349066f,
+          -0.174533f
+      },
+      renderer_(excavator_),
+      
+      inputController_(depthController_),
 
-    excavator_(geometry_),
-
-    angles_{
-        0.523599f,
-        -0.349066f,
-        -0.174533f
-    },
-    renderer_(excavator_),
-
-    camera_(window_.getSize())
+      camera_(window_.getSize())  
 
 {
     window_.setFramerateLimit(60);
@@ -90,23 +92,11 @@ void Application::ProcessEvents() {
         }
 
         if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
-            if (key->code == sf::Keyboard::Key::Up) {
-                depthController_.pressIncrease();
-            }
-
-            if (key->code == sf::Keyboard::Key::Down) {
-                depthController_.pressDecrease();
-            }
+            inputController_.handleKeyPressed(*key);
         }
 
         if (const auto* keyRelease = event->getIf<sf::Event::KeyReleased>()) {
-            if (keyRelease->code == sf::Keyboard::Key::Up) {
-                depthController_.releaseIncrease();
-            }
-
-            if (keyRelease->code == sf::Keyboard::Key::Down) {
-                depthController_.releaseDecrease();
-            }
+            inputController_.handleKeyReleased(*keyRelease);
         }
     }
 }

@@ -20,6 +20,9 @@ Application::Application()
           -0.349066f,
           -0.174533f
       },
+
+      simulator_(angles_),
+
       renderer_(excavator_),
       
       inputController_(depthController_),
@@ -103,23 +106,8 @@ void Application::ProcessEvents() {
 
 void Application::Update(float dt) {
 
-    constexpr float rotationSpeed = 1.0f;
+    simulator_.update(dt);
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
-        angles_.armAngle -= rotationSpeed * dt;
-    }
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
-        angles_.armAngle += rotationSpeed * dt;
-    }
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
-        angles_.bucketAngle -= rotationSpeed * dt;
-    }
-
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
-        angles_.bucketAngle += rotationSpeed * dt;
-    }
     excavator_.setAngles(angles_);
 
     depthController_.update(dt);

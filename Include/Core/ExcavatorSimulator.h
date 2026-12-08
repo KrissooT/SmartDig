@@ -15,6 +15,8 @@ class ExcavatorSimulator {
 
 		ExcavatorSimulator(ExcavatorAngles& angles);
 
+		void rotateBoom(float deltaY);
+
 		void update(float dt);
 };
 

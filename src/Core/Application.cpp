@@ -84,9 +84,7 @@ void Application::ProcessEvents() {
                 const int deltaY =
                     mouseMoved->position.y - lastMousePosition_.y;
 
-                constexpr float sensitivity = 0.005f;
-
-                angles_.boomAngle -= deltaY * sensitivity;
+                simulator_.rotateBoom(static_cast<float>(deltaY));
 
                 excavator_.setAngles(angles_);
 

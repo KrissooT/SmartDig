@@ -6,6 +6,14 @@ ExcavatorSimulator::ExcavatorSimulator(ExcavatorAngles& angles)
 
 }
 
+void ExcavatorSimulator::rotateBoom(float deltaY) {
+
+    constexpr float sensitivity = 0.005f;
+
+    angles_.boomAngle -= deltaY * sensitivity;
+
+}
+
 void ExcavatorSimulator::update(float dt) {
 
     constexpr float rotationSpeed = 1.0f;

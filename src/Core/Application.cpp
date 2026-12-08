@@ -14,25 +14,19 @@ Application::Application()
       },
       
       excavator_(geometry_),
-      
-      angles_{
-          0.523599f,
-          -0.349066f,
-          -0.174533f
-      },
 
-      simulator_(angles_),
+      dataSource_(),
 
       renderer_(excavator_),
       
-      inputController_(depthController_, simulator_),
+      inputController_(depthController_, dataSource_),
 
       camera_(window_.getSize())  
 
 {
     window_.setFramerateLimit(60);
 
-    excavator_.setAngles(angles_);
+    excavator_.setAngles(dataSource_.getData().angles);
 
     renderer_.updateGroundLine(window_.getSize());
 
@@ -83,9 +77,11 @@ void Application::ProcessEvents() {
 
 void Application::Update(float dt) {
 
-    inputController_.update(dt);
+    inputController_.update();
 
-    excavator_.setAngles(angles_);
+    dataSource_.update(dt);
+
+    excavator_.setAngles(dataSource_.getData().angles);
 
     depthController_.update(dt);
 

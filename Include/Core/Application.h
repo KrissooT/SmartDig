@@ -9,7 +9,7 @@
 #include "TargetDepthController.h"
 #include "InputController.h"
 #include "CameraController.h"
-#include "ExcavatorSimulator.h"
+#include "SimulatedDataSource.h"
 
 class Application {
 
@@ -19,8 +19,7 @@ class Application {
 
 		ExcavatorGeometry geometry_;
 		Excavator excavator_;
-		ExcavatorAngles angles_;
-		ExcavatorSimulator simulator_;
+		SimulatedDataSource dataSource_;
 		ExcavatorRenderer renderer_;
 		SmartDigUI ui_;
 		TargetDepthController depthController_{ 800.0f };

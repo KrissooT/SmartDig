@@ -3,10 +3,10 @@
 
 InputController::InputController(
 	TargetDepthController& targetDepthController,
-	ExcavatorSimulator& excavatorSimulator
+	SimulatedDataSource& simulatedDataSource
 )
 	: targetDepthController_(targetDepthController),
-	  excavatorSimulator_(excavatorSimulator)
+	simulatedDataSource_(simulatedDataSource)
 {
 
 }
@@ -96,14 +96,14 @@ void InputController::handleMouseMoved(const sf::Event::MouseMoved& event) {
 		const int deltaY =
 			event.position.y - lastMousePosition_.y;
 
-		excavatorSimulator_.rotateBoom(static_cast<float>(deltaY));
+		simulatedDataSource_.rotateBoom(static_cast<float>(deltaY));
 
 		lastMousePosition_ = event.position;
 	}
 
 }
 
-void InputController::update(float dt) {
+void InputController::update() {
 
 	float armDirection = 0.0f;
 	float bucketDirection = 0.0f;
@@ -124,5 +124,5 @@ void InputController::update(float dt) {
 		bucketDirection = 1.0f;
 	}
 
-	excavatorSimulator_.update(dt, armDirection, bucketDirection);
+	simulatedDataSource_.setMovement(armDirection, bucketDirection);
 }

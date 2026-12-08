@@ -2,7 +2,7 @@
 #define INPUT_CONTROLLER_H
 
 #include "TargetDepthController.h"
-#include "ExcavatorSimulator.h"
+#include "SimulatedDataSource.h"
 
 #include <SFML/Graphics.hpp>
 
@@ -20,13 +20,13 @@ class InputController {
 		bool isBucketMovingNegative_ = false;
 
 		TargetDepthController& targetDepthController_;
-		ExcavatorSimulator& excavatorSimulator_;
+		SimulatedDataSource& simulatedDataSource_;
 
 	public:
 
 		InputController(
 			TargetDepthController& targetDepthController,
-			ExcavatorSimulator& excavatorSimulator
+			SimulatedDataSource& simulatedDataSource
 		);
 
 		//Keyboard
@@ -38,7 +38,7 @@ class InputController {
 		void handleMouseButtonReleased(const sf::Event::MouseButtonReleased& event);
 		void handleMouseMoved(const sf::Event::MouseMoved& event);
 
-		void update(float dt);
+		void update();
 
 };
 

@@ -15,11 +15,6 @@ class Application {
 
 	private:
 
-		bool isDraggingBoom_ = false;
-		sf::Vector2i lastMousePosition_{};
-
-	private:
-
 		sf::RenderWindow window_;
 
 		ExcavatorGeometry geometry_;

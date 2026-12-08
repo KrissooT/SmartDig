@@ -1,8 +1,6 @@
 #ifndef EXCAVATOR_SIMULATOR_H
 #define EXCAVATOR_SIMULATOR_H
 
-#include <SFML/Graphics.hpp>
-
 #include "Excavator.h"
 
 class ExcavatorSimulator {
@@ -17,7 +15,7 @@ class ExcavatorSimulator {
 
 		void rotateBoom(float deltaY);
 
-		void update(float dt);
+		void update(float dt, float armDirection, float bucketDirection);
 };
 
 #endif // !EXCAVATOR_SIMULATOR_H

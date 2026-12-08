@@ -25,7 +25,7 @@ Application::Application()
 
       renderer_(excavator_),
       
-      inputController_(depthController_),
+      inputController_(depthController_, simulator_),
 
       camera_(window_.getSize())  
 
@@ -59,37 +59,16 @@ void Application::ProcessEvents() {
             camera_.onResize(resized->size);
         }
 
-        if (const auto* mousePressed =
-            event->getIf<sf::Event::MouseButtonPressed>()) {
-
-            if (mousePressed->button == sf::Mouse::Button::Left) {
-                isDraggingBoom_ = true;
-                lastMousePosition_ = mousePressed->position;
-            }
+        if (const auto* mousePressed = event->getIf<sf::Event::MouseButtonPressed>()) {
+            inputController_.handleMouseButtonPressed(*mousePressed);
         }
 
-        if (const auto* mouseReleased =
-            event->getIf<sf::Event::MouseButtonReleased>()) {
-
-            if (mouseReleased->button == sf::Mouse::Button::Left) {
-                isDraggingBoom_ = false;
-            }
+        if (const auto* mouseReleased = event->getIf<sf::Event::MouseButtonReleased>()) {
+            inputController_.handleMouseButtonReleased(*mouseReleased);
         }
 
-        if (const auto* mouseMoved =
-            event->getIf<sf::Event::MouseMoved>()) {
-
-            if (isDraggingBoom_) {
-
-                const int deltaY =
-                    mouseMoved->position.y - lastMousePosition_.y;
-
-                simulator_.rotateBoom(static_cast<float>(deltaY));
-
-                excavator_.setAngles(angles_);
-
-                lastMousePosition_ = mouseMoved->position;
-            }
+        if (const auto* mouseMoved = event->getIf<sf::Event::MouseMoved>()) {
+            inputController_.handleMouseMoved(*mouseMoved);
         }
 
         if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
@@ -104,7 +83,7 @@ void Application::ProcessEvents() {
 
 void Application::Update(float dt) {
 
-    simulator_.update(dt);
+    inputController_.update(dt);
 
     excavator_.setAngles(angles_);
 

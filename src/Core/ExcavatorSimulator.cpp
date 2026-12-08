@@ -14,23 +14,23 @@ void ExcavatorSimulator::rotateBoom(float deltaY) {
 
 }
 
-void ExcavatorSimulator::update(float dt) {
+void ExcavatorSimulator::update(float dt, float armDirection, float bucketDirection) {
 
     constexpr float rotationSpeed = 1.0f;
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
+    if (armDirection < 0) {
         angles_.armAngle -= rotationSpeed * dt;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
+    if (armDirection > 0) {
         angles_.armAngle += rotationSpeed * dt;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
+    if (bucketDirection < 0) {
         angles_.bucketAngle -= rotationSpeed * dt;
     }
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
+    if (bucketDirection > 0) {
         angles_.bucketAngle += rotationSpeed * dt;
     }
 

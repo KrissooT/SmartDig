@@ -34,6 +34,8 @@ void SensorDataValidator::processSensorData(const ExcavatorSensorData& data) {
     processSingleSensor(SensorType::Boom, data.angles.boomAngle, now);
     processSingleSensor(SensorType::Arm, data.angles.armAngle, now);
     processSingleSensor(SensorType::Bucket, data.angles.bucketAngle, now);
+
+    updateSystemStatus();
 }
 
 void SensorDataValidator::processSingleSensor(
@@ -64,6 +66,52 @@ void SensorDataValidator::processSingleSensor(
         else {
             state.status_ = SensorDataStatus::InvalidValue;
         }
+    }
+}
+
+void SensorDataValidator::updateSystemStatus() {
+
+    bool hasSensorFault = false;
+    bool hasStaleData = false;
+    bool waitingForData = false;
+    bool hasInvalidData = false;
+
+    for (const SensorState& state : sensorStates_) {
+
+        if (state.status_ == SensorDataStatus::SensorFault) {
+            hasSensorFault = true;
+        }
+
+        if (state.status_ == SensorDataStatus::StaleData) {
+            hasStaleData = true;
+        }
+
+        if (!state.hasValidReading_ ||
+            state.status_ == SensorDataStatus::WaitingForData) {
+            waitingForData = true;
+        }
+
+        if (state.status_ == SensorDataStatus::InvalidValue ||
+            state.status_ == SensorDataStatus::OutOfRange ||
+            state.status_ == SensorDataStatus::ImplausibleChange) {
+            hasInvalidData = true;
+        }
+    }
+
+    if (hasSensorFault) {
+        systemStatus_ = SystemStatus::SensorFault;
+    }
+    else if (hasStaleData) {
+        systemStatus_ = SystemStatus::StaleData;
+    }
+    else if (waitingForData) {
+        systemStatus_ = SystemStatus::WaitingForData;
+    }
+    else if (hasInvalidData) {
+        systemStatus_ = SystemStatus::InvalidData;
+    }
+    else {
+        systemStatus_ = SystemStatus::Valid;
     }
 }
 

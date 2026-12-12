@@ -28,6 +28,8 @@ class SensorDataValidator {
 			std::chrono::steady_clock::time_point now
 		);
 
+		void updateSystemStatus();
+
 	public:
 
 		SensorDataValidator();

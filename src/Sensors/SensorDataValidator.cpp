@@ -25,7 +25,18 @@ bool SensorDataValidator::validateSensorValue(SensorType type, float value) {
 void SensorDataValidator::processSensorData(const ExcavatorSensorData& data) {
 
     if (!data.connectionValid) {
-        systemStatus_ = SystemStatus::SensorFault;
+
+        for (SensorState& state : sensorStates_) {
+
+            if (state.hasReceivedMessage_) {
+                state.status_ = SensorDataStatus::StaleData;
+            }
+
+            state.consecutiveValidCount_ = 0;
+            state.consecutiveInvalidCount_ = 0;
+        }
+
+        updateSystemStatus();
         return;
     }
 
@@ -37,6 +48,8 @@ void SensorDataValidator::processSensorData(const ExcavatorSensorData& data) {
 
     updateSystemStatus();
 }
+
+
 
 void SensorDataValidator::processSingleSensor(
     SensorType type,
@@ -51,14 +64,42 @@ void SensorDataValidator::processSingleSensor(
     const bool isValid = validateSensorValue(type, value);
 
     if (isValid) {
-        state.status_ = SensorDataStatus::Valid;
+
         state.consecutiveInvalidCount_ = 0;
-        state.lastValidValue_ = value;
-        state.lastValidTime_ = now;
-        state.hasValidReading_ = true;
+
+        // Initial startup: accept the first valid reading.
+        if (state.status_ == SensorDataStatus::WaitingForData) {
+            state.status_ = SensorDataStatus::Valid;
+            state.lastValidValue_ = value;
+            state.lastValidTime_ = now;
+            state.hasValidReading_ = true;
+            return;
+        }
+
+        // Already operating normally.
+        if (state.status_ == SensorDataStatus::Valid) {
+            state.lastValidValue_ = value;
+            state.lastValidTime_ = now;
+            state.hasValidReading_ = true;
+            return;
+        }
+
+        // Recovery after a sensor problem.
+        state.consecutiveValidCount_++;
+
+        if (state.consecutiveValidCount_ >= 5) {
+            state.status_ = SensorDataStatus::Valid;
+            state.consecutiveValidCount_ = 0;
+
+            state.lastValidValue_ = value;
+            state.lastValidTime_ = now;
+            state.hasValidReading_ = true;
+        }
+
     }
     else {
         state.consecutiveInvalidCount_++;
+        state.consecutiveValidCount_ = 0;
 
         if (state.consecutiveInvalidCount_ >= 5) {
             state.status_ = SensorDataStatus::SensorFault;
@@ -68,6 +109,8 @@ void SensorDataValidator::processSingleSensor(
         }
     }
 }
+
+
 
 void SensorDataValidator::updateSystemStatus() {
 
@@ -113,6 +156,23 @@ void SensorDataValidator::updateSystemStatus() {
     else {
         systemStatus_ = SystemStatus::Valid;
     }
+}
+
+void SensorDataValidator::checkStaleSensors() {
+    const auto now = std::chrono::steady_clock::now();
+
+    for (SensorState& state : sensorStates_) {
+        if (!state.hasReceivedMessage_) {
+            continue;
+        }
+        if (std::chrono::milliseconds(500) < (now - state.lastReceivedTime_)) {
+            state.status_ = SensorDataStatus::StaleData;
+            state.consecutiveValidCount_ = 0;
+            state.consecutiveInvalidCount_ = 0;
+        }
+    }
+
+    updateSystemStatus();
 }
 
 SystemStatus SensorDataValidator::getSystemStatus() const {

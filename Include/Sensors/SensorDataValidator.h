@@ -1,0 +1,34 @@
+#ifndef SENSOR_DATA_VALIDATOR_H
+#define SENSOR_DATA_VALIDATOR_H
+
+#include "SensorState.h"
+#include "SensorError.h"
+#include "SystemStatus.h"
+#include "IExcavatorDataSource.h"
+
+#include <array>
+#include <vector>
+
+class SensorDataValidator {
+
+	private:
+
+		std::array<SensorState, 3> sensorStates_;
+		std::vector<SensorError> activeErrors_;
+
+		SystemStatus systemStatus_{SystemStatus::WaitingForData};
+
+		bool validateSensorValue(SensorType type, float value);
+
+	public:
+
+		SensorDataValidator();
+
+		void processSensorData(const ExcavatorSensorData& data);
+		void checkStaleSensors();
+
+		SystemStatus getSystemStatus() const;
+
+};
+
+#endif // !SENSOR_DATA_VALIDATOR_H

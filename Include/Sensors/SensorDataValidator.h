@@ -20,6 +20,14 @@ class SensorDataValidator {
 
 		bool validateSensorValue(SensorType type, float value);
 
+		SensorState& getSensorState(SensorType type);
+
+		void processSingleSensor(
+			SensorType type,
+			float value,
+			std::chrono::steady_clock::time_point now
+		);
+
 	public:
 
 		SensorDataValidator();

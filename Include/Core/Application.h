@@ -10,6 +10,7 @@
 #include "InputController.h"
 #include "CameraController.h"
 #include "SimulatedDataSource.h"
+#include "SensorDataValidator.h"
 
 class Application {
 
@@ -20,6 +21,7 @@ class Application {
 		ExcavatorGeometry geometry_;
 		Excavator excavator_;
 		SimulatedDataSource dataSource_;
+		SensorDataValidator sensorValidator_;
 		ExcavatorRenderer renderer_;
 		SmartDigUI ui_;
 		TargetDepthController depthController_{ 800.0f };

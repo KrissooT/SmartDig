@@ -40,6 +40,14 @@ void SensorDataValidator::processSensorData(const ExcavatorSensorData& data) {
         return;
     }
 
+    if (hasProcessedData_ &&
+        data.lastReceivedTime <= lastProcessedDataTime_) {
+        return;
+    }
+
+    lastProcessedDataTime_ = data.lastReceivedTime;
+    hasProcessedData_ = true;
+
     processSingleSensor(SensorType::Boom, data.angles.boomAngle, data.lastReceivedTime);
     processSingleSensor(SensorType::Arm, data.angles.armAngle, data.lastReceivedTime);
     processSingleSensor(SensorType::Bucket, data.angles.bucketAngle, data.lastReceivedTime);

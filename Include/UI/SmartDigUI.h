@@ -3,6 +3,8 @@
 
 #include <SFML/Graphics.hpp>
 
+#include "SystemStatus.h"
+
 class SmartDigUI {
 
 	private:
@@ -21,6 +23,10 @@ class SmartDigUI {
 		sf::Text deviationTitle_;
 		sf::Text deviation_;
 
+		// Sensor Status
+		sf::Text sensorStatusTitle_;
+		sf::Text sensorStatus_;
+
 		void updateMeasurement(sf::Text& textObject, float value);
 
 	public:
@@ -28,8 +34,10 @@ class SmartDigUI {
 		SmartDigUI();
 
 		void updateDepth(float depth);
-		void setTargetDepth(float targetDepth);
 		void updateDeviation(float deviation);
+		void setTargetDepth(float targetDepth);
+		void setSensorStatus(SystemStatus status);
+		void setMeasurementsAvailable(bool available);
 		void draw(sf::RenderWindow& window);
 
 };

@@ -12,7 +12,9 @@ SmartDigUI::SmartDigUI()
 	targetDepthTitle_(font_),
 	targetDepth_(font_),
 	deviationTitle_(font_),
-	deviation_(font_)
+	deviation_(font_),
+	sensorStatusTitle_(font_),
+	sensorStatus_(font_)
 {
 	//Current Depth
 	currentDepthTitle_.setCharacterSize(24);
@@ -37,6 +39,15 @@ SmartDigUI::SmartDigUI()
 
 	deviation_.setCharacterSize(24);
 	deviation_.setFillColor(sf::Color::Yellow);
+
+	// Sensor Status
+	sensorStatusTitle_.setCharacterSize(24);
+	sensorStatusTitle_.setFillColor(sf::Color::White);
+	sensorStatusTitle_.setString("SENSOR STATUS");
+
+	sensorStatus_.setCharacterSize(24);
+	sensorStatus_.setFillColor(sf::Color::Green);
+	sensorStatus_.setString("WAITING");
 
 }
 
@@ -64,12 +75,51 @@ void SmartDigUI::updateDepth(float depth) {
 	updateMeasurement(currentDepth_, depth);
 }
 
+void SmartDigUI::updateDeviation(float deviation) {
+	updateMeasurement(deviation_, deviation);
+}
+
 void SmartDigUI::setTargetDepth(float targetDepth) {
 	updateMeasurement(targetDepth_, targetDepth);
 }
 
-void SmartDigUI::updateDeviation(float deviation) {
-	updateMeasurement(deviation_, deviation);
+void SmartDigUI::setSensorStatus(SystemStatus status) {
+
+	switch (status) {
+
+	case SystemStatus::WaitingForData:
+		sensorStatus_.setString("WAITING FOR DATA");
+		sensorStatus_.setFillColor(sf::Color::Yellow);
+		break;
+
+	case SystemStatus::Valid:
+		sensorStatus_.setString("SENSORS OK");
+		sensorStatus_.setFillColor(sf::Color::Green);
+		break;
+
+	case SystemStatus::SensorFault:
+		sensorStatus_.setString("SENSOR FAULT");
+		sensorStatus_.setFillColor(sf::Color::Red);
+		break;
+
+	case SystemStatus::StaleData:
+		sensorStatus_.setString("STALE DATA");
+		sensorStatus_.setFillColor(sf::Color::Red);
+		break;
+
+	case SystemStatus::InvalidData:
+		sensorStatus_.setString("INVALID DATA");
+		sensorStatus_.setFillColor(sf::Color::Red);
+		break;
+	}
+}
+
+void SmartDigUI::setMeasurementsAvailable(bool available) {
+
+	if (!available) {
+		currentDepth_.setString("--");
+		deviation_.setString("--");
+	}
 }
 
 void SmartDigUI::draw(sf::RenderWindow& window) {
@@ -87,6 +137,10 @@ void SmartDigUI::draw(sf::RenderWindow& window) {
 	//Deviation
 	const sf::FloatRect deviationTitleBounds = deviationTitle_.getLocalBounds();
 	const sf::FloatRect deviationBounds = deviation_.getLocalBounds();
+
+	// Sensor Status
+	const sf::FloatRect sensorStatusTitleBounds = sensorStatusTitle_.getLocalBounds();
+	const sf::FloatRect sensorStatusBounds = sensorStatus_.getLocalBounds();
 
 	//Current Depth
 	currentDepthTitle_.setPosition({
@@ -123,6 +177,18 @@ void SmartDigUI::draw(sf::RenderWindow& window) {
 		175.0f
 		});
 
+	// Sensor Status
+
+	sensorStatusTitle_.setPosition({
+		windowSize.x - sensorStatusTitleBounds.size.x - 20.0f,
+		210.0f
+		});
+
+	sensorStatus_.setPosition({
+		windowSize.x - sensorStatusBounds.size.x - 20.0f,
+		245.0f
+		});
+
 	//Current Depth
 	window.draw(currentDepthTitle_);
 	window.draw(currentDepth_);
@@ -134,4 +200,8 @@ void SmartDigUI::draw(sf::RenderWindow& window) {
 	//Deviation
 	window.draw(deviationTitle_);
 	window.draw(deviation_);
+
+	// Sensor Status
+	window.draw(sensorStatusTitle_);
+	window.draw(sensorStatus_);
 }

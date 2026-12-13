@@ -1,4 +1,4 @@
-#include <SFML/GpuPreference.hpp>
+﻿#include <SFML/GpuPreference.hpp>
 SFML_DEFINE_DISCRETE_GPU_PREFERENCE
 
 #include "Application.h"
@@ -81,17 +81,35 @@ void Application::Update(float dt) {
 
     dataSource_.update(dt);
 
-    excavator_.setAngles(dataSource_.getData().angles);
+    const ExcavatorSensorData& sensorData = dataSource_.getData();
+
+    sensorValidator_.processSensorData(sensorData);
+    sensorValidator_.checkStaleSensors();
+
+    ui_.setSensorStatus(sensorValidator_.getSystemStatus());
+
+    ui_.setMeasurementsAvailable(
+        sensorValidator_.getSystemStatus() == SystemStatus::Valid
+    );
+
+    if (sensorValidator_.getSystemStatus() == SystemStatus::Valid) {
+        excavator_.setAngles(sensorData.angles);
+    }
 
     depthController_.update(dt);
 
-    const float currentDepth = excavator_.calculateDepth();
     const float targetDepth = depthController_.getTargetDepth();
-    const float deviation = currentDepth - targetDepth;
 
-    ui_.updateDepth(currentDepth);
-    ui_.updateDeviation(deviation);
+    if (sensorValidator_.getSystemStatus() == SystemStatus::Valid) {
+        const float currentDepth = excavator_.calculateDepth();
+        const float deviation = currentDepth - targetDepth;
+
+        ui_.updateDepth(currentDepth);
+        ui_.updateDeviation(deviation);
+    }
+
     ui_.setTargetDepth(targetDepth);
+
 
     renderer_.updateTargetLine(window_.getSize(), targetDepth);
 

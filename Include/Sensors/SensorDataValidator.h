@@ -25,7 +25,7 @@ class SensorDataValidator {
 		void processSingleSensor(
 			SensorType type,
 			float value,
-			std::chrono::steady_clock::time_point now
+			std::chrono::steady_clock::time_point receivedTime
 		);
 
 		void updateSystemStatus();

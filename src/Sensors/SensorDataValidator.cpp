@@ -40,11 +40,9 @@ void SensorDataValidator::processSensorData(const ExcavatorSensorData& data) {
         return;
     }
 
-    const auto now = std::chrono::steady_clock::now();
-
-    processSingleSensor(SensorType::Boom, data.angles.boomAngle, now);
-    processSingleSensor(SensorType::Arm, data.angles.armAngle, now);
-    processSingleSensor(SensorType::Bucket, data.angles.bucketAngle, now);
+    processSingleSensor(SensorType::Boom, data.angles.boomAngle, data.lastReceivedTime);
+    processSingleSensor(SensorType::Arm, data.angles.armAngle, data.lastReceivedTime);
+    processSingleSensor(SensorType::Bucket, data.angles.bucketAngle, data.lastReceivedTime);
 
     updateSystemStatus();
 }
@@ -54,11 +52,11 @@ void SensorDataValidator::processSensorData(const ExcavatorSensorData& data) {
 void SensorDataValidator::processSingleSensor(
     SensorType type,
     float value,
-    std::chrono::steady_clock::time_point now
+    std::chrono::steady_clock::time_point receivedTime
 ) {
     SensorState& state = getSensorState(type);
 
-    state.lastReceivedTime_ = now;
+    state.lastReceivedTime_ = receivedTime;
     state.hasReceivedMessage_ = true;
 
     const bool isValid = validateSensorValue(type, value);
@@ -67,24 +65,21 @@ void SensorDataValidator::processSingleSensor(
 
         state.consecutiveInvalidCount_ = 0;
 
-        // Initial startup: accept the first valid reading.
         if (state.status_ == SensorDataStatus::WaitingForData) {
             state.status_ = SensorDataStatus::Valid;
             state.lastValidValue_ = value;
-            state.lastValidTime_ = now;
+            state.lastValidTime_ = receivedTime;
             state.hasValidReading_ = true;
             return;
         }
 
-        // Already operating normally.
         if (state.status_ == SensorDataStatus::Valid) {
             state.lastValidValue_ = value;
-            state.lastValidTime_ = now;
+            state.lastValidTime_ = receivedTime;
             state.hasValidReading_ = true;
             return;
         }
 
-        // Recovery after a sensor problem.
         state.consecutiveValidCount_++;
 
         if (state.consecutiveValidCount_ >= 5) {
@@ -92,7 +87,7 @@ void SensorDataValidator::processSingleSensor(
             state.consecutiveValidCount_ = 0;
 
             state.lastValidValue_ = value;
-            state.lastValidTime_ = now;
+            state.lastValidTime_ = receivedTime;
             state.hasValidReading_ = true;
         }
 

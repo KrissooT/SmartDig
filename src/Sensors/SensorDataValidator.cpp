@@ -3,8 +3,11 @@
 #include <cmath>
 #include <cstddef>
 
-SensorDataValidator::SensorDataValidator()
-    : sensorStates_{
+SensorDataValidator::SensorDataValidator(
+    const SensorValidationConfig& config
+)
+    : config_(config),
+    sensorStates_{
         SensorState{SensorType::Boom},
         SensorState{SensorType::Arm},
         SensorState{SensorType::Bucket}
@@ -150,11 +153,11 @@ void SensorDataValidator::updateSystemStatus() {
     else if (hasStaleData) {
         systemStatus_ = SystemStatus::StaleData;
     }
-    else if (waitingForData) {
-        systemStatus_ = SystemStatus::WaitingForData;
-    }
     else if (hasInvalidData) {
         systemStatus_ = SystemStatus::InvalidData;
+    }
+    else if (waitingForData) {
+        systemStatus_ = SystemStatus::WaitingForData;
     }
     else {
         systemStatus_ = SystemStatus::Valid;

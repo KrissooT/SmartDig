@@ -17,6 +17,9 @@ Application::Application()
 
       dataSource_(),
 
+      sensorValidationConfig_{},
+      sensorValidator_(sensorValidationConfig_),
+
       renderer_(excavator_),
       
       inputController_(depthController_, dataSource_),

@@ -2,24 +2,23 @@
 #define SENSOR_DATA_VALIDATOR_H
 
 #include "SensorState.h"
-#include "SensorError.h"
 #include "SystemStatus.h"
 #include "IExcavatorDataSource.h"
+#include "SensorValidationConfig.h"
 
 #include <chrono>
 #include <array>
-#include <vector>
 
 class SensorDataValidator {
 
 	private:
 
+		SensorValidationConfig config_;
+
 		std::array<SensorState, 3> sensorStates_;
 
 		std::chrono::steady_clock::time_point lastProcessedDataTime_{};
 		bool hasProcessedData_{ false };
-
-		std::vector<SensorError> activeErrors_;
 
 		SystemStatus systemStatus_{SystemStatus::WaitingForData};
 
@@ -37,7 +36,7 @@ class SensorDataValidator {
 
 	public:
 
-		SensorDataValidator();
+		explicit SensorDataValidator(const SensorValidationConfig& config);
 
 		void processSensorData(const ExcavatorSensorData& data);
 		void checkStaleSensors();

@@ -11,6 +11,7 @@
 #include "CameraController.h"
 #include "SimulatedDataSource.h"
 #include "SensorDataValidator.h"
+#include "SensorValidationConfig.h"
 
 class Application {
 
@@ -21,6 +22,7 @@ class Application {
 		ExcavatorGeometry geometry_;
 		Excavator excavator_;
 		SimulatedDataSource dataSource_;
+		SensorValidationConfig sensorValidationConfig_;
 		SensorDataValidator sensorValidator_;
 		ExcavatorRenderer renderer_;
 		SmartDigUI ui_;
